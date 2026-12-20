@@ -7,6 +7,9 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+      user_id = update.effective_user.id
+      cursor.execute('INSERT OR IGNORE INTO users (user_id, points) VALUES (?, 0)', (user_id,)
+conn.commit()
       await context.bot.send_message(chat_id=update.effective_chat.id, text="I'm a bot, please talk to me!")
       
 if __name__ == '__main__':
