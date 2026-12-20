@@ -3,7 +3,7 @@ conn = sqlite3.connect('bot_data.db')
 cursor = conn.cursor()
 cursor.execute('CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, points INTEGER)')
 conn.commit()
-from telegram import KeyboardButton
+from telegram import Update, KeyboardButton
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
