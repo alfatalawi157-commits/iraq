@@ -24,7 +24,7 @@ async def add_ad(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.replace_text('https://www.instagram.com/4dd7?cnvx=MWJmc2U4eHRSZnVucA== تم إضافة النقاط')
 
 if __name__ == '__main__':
-    application = ApplicationBuilder().token('9202962720:AAEE5gU_b4RUc_JYJ9MbNCXRZo4PQUTvRj0').build()
+    application = ApplicationBuilder().token('9045130418:AAFgNRzqonATTDMoC4ixB9dQjctAdKB9PwY').build()
     
     start_handler = CommandHandler('start', start)
     watch_handler = CommandHandler('watch', add_ad)
