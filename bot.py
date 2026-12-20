@@ -21,8 +21,7 @@ if __name__ == '__main__':
       application = ApplicationBuilder().token('9202962720:AAGq66UlZ4ax80qY3ooKsf_skmEc3ETe17E').build()
 
       start_handler = CommandHandler('start', start)
-    
-watch_handler = CommandHandler('watch', watch_ad)
+    watch_handler = CommandHandler('watch', watch_ad)
 application.add_handler(start_handler)
 application.add_handler(watch_handler)
 application.run_polling()
