@@ -12,7 +12,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     conn.commit()
     await context.bot.send_message(chat_id=user_id, text='تم تسجيلك في البوت!')
 async def watch_ad(update: Update, context: ContextTypes.DEFAULT_TYPE):
-            user_id = update.effective_user.id
+    user_id = update.effective_user.id
     cursor.execute('UPDATE users SET points = points + 10 WHERE user_id = ?', (user_id,))
     conn.commit()
     await update.message.reply_text('شاهدت الإعلان! كسبت 10 نقاط.')
