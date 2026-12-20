@@ -1,4 +1,4 @@
-‏from telegram import Update
+from telegram import Update
 ‏from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 ‏
 ‏async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
