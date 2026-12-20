@@ -10,7 +10,13 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     cursor.execute('INSERT OR IGNORE INTO users (user_id, points) VALUES (?, 0)', (user_id,))
     conn.commit()
-    await context.bot.send_message(chat_id=user_id, text='تم تسجيلك في البوت!')
+    keyboard = [[ReplyKeyboardButton('نقاطي')]]
+    await context.bot.send_message(
+        chat_id=user_id,
+        text='Welcome',
+        reply_markup=ReplyKeyboardMarkup(keyboard)
+    )
+
 async def add_ad(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     cursor.execute('UPDATE users SET points = points + 10 WHERE user_id = ?', (user_id,))
