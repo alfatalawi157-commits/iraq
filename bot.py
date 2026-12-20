@@ -4,7 +4,8 @@ cursor = conn.cursor()
 cursor.execute('CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, points INTEGER)')
 conn.commit()
 from telegram import KeyboardButton
-from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, KeyboardButton
+from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     cursor.execute('INSERT OR IGNORE INTO users (user_id, points) VALUES (?, 0)', (user_id,))
