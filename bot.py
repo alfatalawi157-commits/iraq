@@ -11,7 +11,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     cursor.execute('INSERT OR IGNORE INTO users (user_id, points) VALUES (?, 0)', (user_id,))
     conn.commit()
     await context.bot.send_message(chat_id=user_id, text='تم تسجيلك في البوت!')
-    async def watch_ad(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def watch_ad(update: Update, context: ContextTypes.DEFAULT_TYPE):
             user_id = update.effective_user.id
     cursor.execute('UPDATE users SET points = points + 10 WHERE user_id = ?', (user_id,))
     conn.commit()
@@ -21,7 +21,7 @@ if __name__ == '__main__':
       application = ApplicationBuilder().token('9202962720:AAGq66UlZ4ax80qY3ooKsf_skmEc3ETe17E').build()
 
       start_handler = CommandHandler('start', start)
- watch_handler = CommandHandler('watch', watch_ad)
+watch_handler = CommandHandler('watch', watch_ad)
 application.add_handler(start_handler)
 application.add_handler(watch_handler)
 application.run_polling()
