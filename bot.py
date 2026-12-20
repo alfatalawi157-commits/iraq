@@ -1,6 +1,6 @@
 import sqlite3
 conn = sqlite3.connect('bot_data.db')
-cursor = conn.ursor()
+cursor = conn.cursor()
 cursor.execute('CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, points INTEGER)')
 conn.commit()
 
