@@ -15,7 +15,7 @@ async def add_ad(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     cursor.execute('UPDATE users SET points = points + 10 WHERE user_id = ?', (user_id,))
     conn.commit()
-    await update.message.reply_text('تمت إضافة النقاط')
+    await update.message.reply_text('https://www.instagram.com/4dd7?cnvx=MWJmc2U4eHRsZnVucA==تمت إضافة النقاط')
 
 
 if __name__ == '__main__':
