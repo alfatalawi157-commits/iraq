@@ -6,9 +6,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
       
 if __name__ == '__main__':
       application = ApplicationBuilder().token('9202962720:AAGq66UlZ4ax80qY3ooKsf_skmEc3ETe17E').build()
-      
+
     start_handler = CommandHandler('start', start)
     application.add_handler(start_handler)
-‏    
+
     application.run_polling()
-‏ 
+
