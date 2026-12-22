@@ -1,0 +1,7 @@
+name: bandar_store
+environment:
+sdk: '>=3.0.0 <4.0.0'
+dependencies:
+flutter:
+sdk: flutter
+url_launcher: ^6.3.1
