@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-void main() {
-  runApp(const BandarStoreApp());
-}
+void main() => runApp(const BandarStoreApp());
 
 class BandarStoreApp extends StatelessWidget {
   const BandarStoreApp({super.key});
@@ -12,24 +11,19 @@ class BandarStoreApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'بندر ستور',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const StoreHomePage(),
     );
   }
 }
 
-class
-class StoreHomePageextends StatelessWidget {
+class StoreHomePage extends StatelessWidget {
   const StoreHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('بندر ستور'),
-      ),
+      appBar: AppBar(title: const Text('بندر ستور')),
       body: Center(
         child: Column(
           children: [
@@ -42,22 +36,27 @@ class StoreHomePageextends StatelessWidget {
             ),
             const Text('اشتراك شهري: 20,000 IQD'),
             const SizedBox(height: 20),
+            const Text('اشتراك سنوي: 200,000 IQD'),
+            const SizedBox(height: 30),
             ElevatedButton(
               onPressed: () {
-                // سيتم إضافة كود السلة والواتساب
+                // الانتقال لصفحة السلة
               },
-              child: const Text('اشتراك الآن'),
+              child: const Text('طلب الاشتراك'),
             ),
           ],
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'الرئيسية'),
-          BottomNavigationBarItem(icon: Icon(Icons.apps), label: 'الباقات'),
-          BottomNavigationBarItem(icon: Icon(Icons.star), label: 'المزايا'),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'الطلبات'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.home), label: 'الرئيسية'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.apps), label: 'الباقات'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.star), label: 'المزايا'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.shopping_cart), label: 'الطلبات'),
         ],
       ),
     );
